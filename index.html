@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Study Motivation</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+
+    :root {
+      --bg-color: #121316;
+      --card-bg: rgba(255, 255, 255, 0.03);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --accent: #a78bfa;         /* Matches the purple theme */
+      --accent-glow: rgba(167, 139, 250, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 28px 32px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      max-width: 420px;
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Ambient background glow */
+    .card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at center, var(--accent-glow) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .badge {
+      background: rgba(167, 139, 250, 0.1);
+      color: var(--accent);
+      border: 1px solid rgba(167, 139, 250, 0.2);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 20px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .quote-text {
+      font-size: 1.05rem;
+      font-style: italic;
+      line-height: 1.6;
+      color: var(--text-main);
+      margin-bottom: 14px;
+      font-weight: 400;
+    }
+
+    .author {
+      font-size: 0.8rem;
+      color: var(--accent);
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+
+    .quote-mark {
+      color: var(--accent);
+      font-size: 1.2rem;
+      opacity: 0.6;
+      margin: 0 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="content">
+      <span class="badge">✨ Daily Inspiration</span>
+      <p class="quote-text">
+        <span class="quote-mark">“</span><span id="quote">Loading quote...</span><span class="quote-mark">”</span>
+      </p>
+      <div class="author" id="author">— Author</div>
+    </div>
+  </div>
+
+  <script>
+    const quotes = [
+      { quote: "Success isn't always about greatness. It's about consistency. Consistent hard work leads to success.", author: "Dwayne Johnson" },
+      { quote: "Don't wish it were easier; wish you were better.", author: "Jim Rohn" },
+      { quote: "The secret of getting ahead is getting started.", author: "Mark Twain" },
+      { quote: "It always seems impossible until it's done.", author: "Nelson Mandela" },
+      { quote: "You don't have to be great to start, but you have to start to be great.", author: "Zig Ziglar" },
+      { quote: "Small daily improvements over time lead to stunning results.", author: "Robin Sharma" },
+      { quote: "Push yourself, because no one else is going to do it for you.", author: "Anonymous" },
+      { quote: "Action is the foundational key to all success.", author: "Pablo Picasso" },
+      { quote: "The future depends on what you do today.", author: "Mahatma Gandhi" },
+      { quote: "There are no shortcuts to any place worth going.", author: "Beverly Sills" },
+      { quote: "Discipline is choosing between what you want now and what you want most.", author: "Abraham Lincoln" },
+      { quote: "Focus on being productive instead of busy.", author: "Tim Ferriss" },
+      { quote: "Start where you are. Use what you have. Do what you can.", author: "Arthur Ashe" },
+      { quote: "Skill is only developed by hours and hours of work.", author: "Usain Bolt" },
+      { quote: "Your time is limited, don't waste it living someone else's life.", author: "Steve Jobs" },
+      { quote: "Motivation is what gets you started. Habit is what keeps you going.", author: "Jim Ryun" },
+      { quote: "Believe you can and you're halfway there.", author: "Theodore Roosevelt" },
+      { quote: "An investment in knowledge pays the best interest.", author: "Benjamin Franklin" },
+      { quote: "You don't get what you wish for. You get what you work for.", author: "Daniel Milstein" },
+      { quote: "Pain is temporary. Quitting lasts forever.", author: "Lance Armstrong" },
+      { quote: "Great things are done by a series of small things brought together.", author: "Vincent Van Gogh" },
+      { quote: "The expert in anything was once a beginner.", author: "Helen Hayes" },
+      { quote: "Do something today that your future self will thank you for.", author: "Sean Patrick Flanery" },
+      { quote: "Work hard in silence, let your success be your noise.", author: "Frank Ocean" },
+      { quote: "Success is the sum of small efforts repeated day in and day out.", author: "Robert Collier" },
+      { quote: "High expectations are the key to everything.", author: "Sam Walton" },
+      { quote: "Clear your mind of can't.", author: "Samuel Johnson" },
+      { quote: "Focus is a muscle. The more you practice it, the stronger it gets.", author: "Anonymous" },
+      { quote: "Doubt kills more dreams than failure ever will.", author: "Suzy Kassem" },
+      { quote: "Today a reader, tomorrow a leader.", author: "Margaret Fuller" }
+    ];
+
+    function setDailyQuote() {
+      // Calculate day of the year (1 - 365)
+      const now = new Date();
+      const start = new Date(now.getFullYear(), 0, 0);
+      const diff = now - start;
+      const oneDay = 1000 * 60 * 60 * 24;
+      const dayOfYear = Math.floor(diff / oneDay);
+
+      // Map day of the year to 0-29 index
+      const quoteIndex = dayOfYear % quotes.length;
+      
+      const selected = quotes[quoteIndex];
+      document.getElementById("quote").innerText = selected.quote;
+      document.getElementById("author").innerText = "— " + selected.author;
+    }
+
+    setDailyQuote();
+  </script>
+
+</body>
+</html>
